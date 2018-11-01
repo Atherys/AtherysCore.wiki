@@ -87,3 +87,12 @@ class ParentCommand implements ParameterizedCommand {
     }
 }
 ```
+
+```java
+/* === Somewhere in the plugin main class... === */
+        try {
+            CommandService.getInstance().register(new ParentCommand(), this);
+        } catch (CommandService.AnnotatedCommandException e) {
+            e.printStackTrace();
+        }
+```
