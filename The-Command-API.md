@@ -83,8 +83,8 @@ class ParentCommand implements ParameterizedCommand {
     @Override
     @Nonnull
     public CommandResult execute(@Nonnull CommandSource src, @Nonnull CommandContext args) throws CommandException {
-        Optional<Double> radius = args.getOne("param1");
-        Optional<String> questId = args.getOne("param2");
+        Optional<String> param1 = args.getOne("param1");
+        Optional<Double> param2 = args.getOne("param2");
         // ...
     }
 }
