@@ -2,6 +2,8 @@
 
 AtherysCore includes within it a relatively simple to use annotation-based Command API. It is quite a simple abstraction above the normal Sponge high-level command API, and uses the provided `CommandSpec` class. In fact, what it actually does is simply construct a `CommandSpec` object based on the information provided from the annotations described within this wiki entry.
 
+The goal of the Command API is to _reduce_ boilerplate and create more easily maintainable commands.
+
 ## The `CommandService`
 
 The `CommandService` class is the basis for AtherysCore's annotated command system. It has 2 public methods, `CommandService#register(CommandExecutor,Object)` and `CommandService#buildCommandSpec(CommandExecutor)`.
