@@ -70,7 +70,7 @@ class ParentCommand implements CommandExecutor {
 /* === ChildCommand.java === */
 
 @Aliases({"child"}) // can be called via "/parent child <param1> <param2>", for example "/parent child hello 5.64"
-class ParentCommand implements ParameterizedCommand {
+class ChildCommand implements ParameterizedCommand {
 
     @Override
     public CommandElement[] getArguments() {
