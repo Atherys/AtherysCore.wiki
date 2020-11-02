@@ -4,7 +4,7 @@
 
 ## Advanced Setup
 
-It is recommended to use something other than h2. `AtherysCore` includes within it the PostgreSQL driver, and that is also the database engine we recommend. Refer to belong configuration after having set up your PostgreSQL instance on how to proceed:
+For more serious, production-ready setups, it is recommended to use something other than h2. `AtherysCore` includes within it the PostgreSQL driver, and that is also the database engine we recommend. Refer to belong configuration after having set up your PostgreSQL instance on how to proceed:
 
 ```
 is-default=false
