@@ -4,7 +4,8 @@
 
 ## Advanced Setup
 
-For more serious, production-ready setups, it is recommended to use something other than h2. `AtherysCore` includes within it the PostgreSQL driver, and that is also the database engine we recommend. Refer to below configuration after having set up your PostgreSQL instance on how to proceed:
+For more serious, production-ready setups, it is recommended to use something other than h2. `AtherysCore` includes within it the PostgreSQL driver, and that is also the database engine we recommend. It is also possible to use MySQL/MariaDB, however this is not advised, as we do not support database migrations for this database.
+### PostgreSQL ( Recommended )
 
 ```
 jpa {
@@ -23,6 +24,7 @@ jpa {
 ```
 
 ### MySQL
+> ⚠️ WARNING: MySQL/MariaDB support, while present, is not maintained actively. It may work, but has a high probability of breaking between version upgrades. ⚠️
 
 ```
 jpa {
