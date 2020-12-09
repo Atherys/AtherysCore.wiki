@@ -17,7 +17,7 @@ jpa {
         "hibernate.connection.driver_class"="org.postgresql.Driver"
         "hibernate.dialect"="org.hibernate.dialect.PostgreSQL9Dialect"
         "hibernate.show_sql"="false"
-        "hibernate.default_schema"=minecraft
+        "hibernate.default_schema"=atherys
         "hibernate.hbm2ddl.auto"=update
     }
 }
@@ -36,7 +36,7 @@ jpa {
         "hibernate.connection.driver_class"="com.mysql.jdbc.Driver"
         "hibernate.dialect"="org.hibernate.dialect.MySQLDialect"
         "hibernate.show_sql"="false"
-        "hibernate.default_schema"=minecraft
+        "hibernate.default_schema"=atherys
         "hibernate.hbm2ddl.auto"=update
     }
 }
