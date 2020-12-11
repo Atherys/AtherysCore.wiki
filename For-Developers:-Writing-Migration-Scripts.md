@@ -27,5 +27,15 @@ It is of **utmost importance** that each plugin use its own database schema, as 
 
 > ⚠️ Plugin schemas must correspond exactly to the plugin id
 
+When migrations begin, AtherysCore will start flywaydb's migration process by iterating through each plugin's provided id, using it to construct a classpath directory where the plugin's database migration scripts are meant to be stored, as so: `"classpath:db/migration/{plugin_id}/{db_provider}"`. `db_provider` refers to the database provider ( `h2`, `postgresql`, `mysql`, `oracle`, etc. ), which is determined by AtherysCore automatically based on the jdbc connection string provided.
+
+This is what a plugin's database migration directory layout should look like:
+
+> * `resources`
+>   * `db`
+>     * `migration`
+>       * `{plugin_id}`
+>         * `{db_provider}`
+>           * `V1__Migration_Schema.sql`
 
 ## Script Naming
