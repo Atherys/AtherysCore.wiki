@@ -56,3 +56,37 @@ V{plugin_version}__{description_with_underscores}.sql
 ```
 
 The `V` means that this is a versioned script. The plugin version provides the ordering of scripts, so flyway knows which scripts to execute first and which ones after that. For simplicity, this should match the plugin version. The description can be anything, though it is preferred that each script's name is descriptive enough so one can understand its contents better.
+
+## Writing Migration Scripts
+
+So what goes into a migration script? Well, any DDL really. When a new column is added, or a new table, or anything that Hibernate may query the database for, it must be defined in a migration script.
+
+Here is an example from the AtherysRPG plugin:
+
+> resources/db/migration/atherysrpg/h2/V2.0.0__Create_RPG_Tables.sql
+```sql
+-- Note the creation of the plugin schema before creating the remaining objects
+-- Note the `if not exists` clause, just in case this script is run multiple times for whatever reason
+create schema if not exists atherysrpg;
+
+create table if not exists atherysrpg.PlayerCharacter (
+    id binary not null,
+    experience double not null,
+    spentAttributeExperience double not null,
+    spentExperience double not null,
+    spentSkillExperience double not null,
+    primary key (id)
+);
+
+create table if not exists atherysrpg.PlayerCharacter_attributes (
+    PlayerCharacter_id binary not null,
+    value double,
+    attribute_type varchar(255) not null,
+    primary key (PlayerCharacter_id, attribute_type)
+);
+
+create table if not exists atherysrpg.PlayerCharacter_skills (
+    PlayerCharacter_id binary not null,
+    skills varchar(255)
+);
+```
