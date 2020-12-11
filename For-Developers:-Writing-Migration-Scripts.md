@@ -1,3 +1,9 @@
-Placeholder
+When working with an SQL database, there are several points one must keep in mind:
+
+1. A database contains definitions for all the different types of data it contains. These are usually called tables, and they are defined using "Data Definition Language", or DDL. This is a subset of SQL, which includes keywords and actions such as `CREATE TABLE`, `CREATE VIEW`, `DROP TABLE`, `DROP VIEW`, etc.
+2. The definitions of tables are rather inflexible. It is not possible to store more data than is otherwise defined. Any new data points ( columns ) must be defined as part of the database schema ( which includes all of the DDL for the database ).
+3. This presents a problem. When modifying Java code for entities which are meant to be stored in already-existing tables, we must also account for the change in the definition of the Java classes by modifying the database schema. AtherysCore utilizes Hibernate for all Atherys Plugins' persistance needs, and part of that is the `hbm2ddl.auto` ability, which reads the state of the database, reads the state of the corresponding java classes, and attempts to generate new DDL based on the differences. However, this is imperfect, and when more complex modifications are required, even fails to modify the schema to properly match the Java class definitions, thus leading to runtime errors when attempting to read/write data from/to the database.
+
+The solution to this is to return to a simpler way of doing things. Database migrations are not a new or novel idea by any stretch, they have been used to solve the above-mentioned problem for decades, and to this day they remain the most reliable way to ensure data definition coherency between software version upgrades.
 
 # Script Naming
