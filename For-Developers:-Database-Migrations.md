@@ -11,7 +11,7 @@ However, this is imperfect, and when more complex modifications are required, ev
 
 The solution to this is to return to a simpler way of doing things. Database migrations are not a new or novel idea by any stretch, they have been used to solve the above-mentioned problem for decades, and to this day they remain the most reliable way to ensure data definition coherency between software version upgrades.
 
-Thus, AtherysCore 2.0.0 and above includes a library called `FlywayDB`, which is used to reliable execute database migrations when necessary.
+Thus, AtherysCore 2.0.0 and above includes a library called `FlywayDB`, which is used to reliably execute database migrations when necessary.
 
 ## Implementation
 
