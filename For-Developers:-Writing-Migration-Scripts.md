@@ -25,7 +25,7 @@ The `AtherysDatabaseMigrationEvent` is triggered **before** the initialization o
 
 It is of **utmost importance** that each plugin use its own database schema, as migrations are done per-plugin. This is done by using the `schema` property of the `@Table`, `@JoinTable` and `@CollectionTable`.
 
-> :Warning: Plugin schemas must correspond exactly to the plugin id
+> ⚠️ Plugin schemas must correspond exactly to the plugin id
 
 
 ## Script Naming
