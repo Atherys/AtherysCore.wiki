@@ -46,3 +46,13 @@ This is what a plugin's database migration directory layout should look like:
 Currently, the only officially supported databases are `h2` and `postgresql`. These are the only ones one may expect to find migrations for in A'therys plugins.
 
 ## Script Naming
+
+FlywayDB is very precise with the way migration scripts are named. The full documentation for this can be found here: https://flywaydb.org/documentation/concepts/migrations.html.
+
+Depending on the name, flyway will know to do one of several things with the script in question, though this article will not go into detail on this. Instead, here is the explanation of versioned migration script naming, which is most commonly expected to be used:
+
+```
+V{plugin_version}__{description_with_underscores}.sql
+```
+
+The `V` means that this is a versioned script. The plugin version provides the ordering of scripts, so flyway knows which scripts to execute first and which ones after that. For simplicity, this should match the plugin version. The description can be anything, though it is preferred that each script's name is descriptive enough so one can understand its contents better.
