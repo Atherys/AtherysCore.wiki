@@ -40,4 +40,6 @@ This is what a plugin's database migration directory layout should look like:
 >         * `{db_provider_2}`
 >           * `V1__Migration_Schema_Provider_2.sql`
 
+Currently, the only officially supported databases are `h2` and `postgresql`. These are the only ones one may expect to find migrations for in A'therys plugins.
+
 ## Script Naming
