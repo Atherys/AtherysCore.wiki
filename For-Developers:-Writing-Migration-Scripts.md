@@ -35,7 +35,9 @@ This is what a plugin's database migration directory layout should look like:
 >   * `db`
 >     * `migration`
 >       * `{plugin_id}`
->         * `{db_provider}`
->           * `V1__Migration_Schema.sql`
+>         * `{db_provider_1}`
+>           * `V1__Migration_Schema_Provider_1.sql`
+>         * `{db_provider_2}`
+>           * `V1__Migration_Schema_Provider_2.sql`
 
 ## Script Naming
