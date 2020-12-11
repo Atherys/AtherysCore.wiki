@@ -1,3 +1,5 @@
+# Database Migrations
+
 When working with an SQL database, there are several points one must keep in mind:
 
 1. A database contains definitions for all the different types of data it contains. These are usually called tables, and they are defined using "Data Definition Language", or DDL. This is a subset of SQL, which includes keywords and actions such as `CREATE TABLE`, `CREATE VIEW`, `DROP TABLE`, `DROP VIEW`, etc.
@@ -6,4 +8,24 @@ When working with an SQL database, there are several points one must keep in min
 
 The solution to this is to return to a simpler way of doing things. Database migrations are not a new or novel idea by any stretch, they have been used to solve the above-mentioned problem for decades, and to this day they remain the most reliable way to ensure data definition coherency between software version upgrades.
 
-# Script Naming
+Thus, AtherysCore 2.0.0 and above includes a library called `FlywayDB`, which is used to reliable execute database migrations when necessary.
+
+## Implementation
+
+The way AtherysCore provides FlywayDB functionality to plugins, without requiring each plugin to use the library directly, is by leveraging Sponge's event system:
+
+The `AtherysDatabaseMigrationEvent` is triggered **before** the initialization of Hibernate. At this point in the lifecycle, it would not be possible to access an EntityManagerFactory, thus making it impossible to read/write any data from the database, and for good reason. The migration event is intended only so plugins may register themselves for participating in the database migration lifecycle stage by doing the following:
+
+```java
+    @Listener
+    public void onDatabaseMigration(AtherysDatabaseMigrationEvent event) {
+        event.registerForMigration(PLUGIN_ID); // PLUGIN_ID refers to the id of the plugin as defined in the @Plugin annotation of the main plugin class
+    }
+```
+
+It is of **utmost importance** that each plugin use its own database schema, as migrations are done per-plugin. This is done by using the `schema` property of the `@Table`, `@JoinTable` and `@CollectionTable`.
+
+> :Warning: Plugin schemas must correspond exactly to the plugin id
+
+
+## Script Naming
